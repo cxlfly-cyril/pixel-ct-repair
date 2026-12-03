@@ -109,7 +109,8 @@ globalThis.lanternAsset = {"width":36,"height":45,"depth":36,"fault":{"x":18,"y"
     const {width:w,depth:d}=asset;
     const sy=Math.sin(yaw), cy=Math.cos(yaw);
     const dx=-sy*cp, dy=-sp, dz=-cy*cp;
-    const invX=1/(Math.abs(dx)>1e-8 ? dx : 1e-8), invY=1/dy, invZ=1/(Math.abs(dz)>1e-8 ? dz : 1e-8);
+    const parallelX=Math.abs(dx)<1e-8, parallelZ=Math.abs(dz)<1e-8;
+    const invX=parallelX?0:1/dx, invY=1/dy, invZ=parallelZ?0:1/dz;
     const ix=dx<0?-1:1, iz=dz<0?-1:1;
     const stepX=Math.abs(invX), stepY=Math.abs(invY), stepZ=Math.abs(invZ);
     const grid=cache.grid, normals=cache.normals;
@@ -124,13 +125,17 @@ globalThis.lanternAsset = {"width":36,"height":45,"depth":36,"fault":{"x":18,"y"
       for (let px=0; px<artW; px++) {
         const u=(px+0.5-artW/2)/artScale;
         const ox=w/2+u*cy-v*sy*sp-dx*72, oz=d/2-u*sy-v*cy*sp-dz*72;
-        const txA=-ox*invX, txB=(w-ox)*invX, tzA=-oz*invZ, tzB=(d-oz)*invZ;
+        // A ray parallel to a grid axis never crosses a cell boundary on that axis.
+        if ((parallelX && (ox<0 || ox>=w)) || (parallelZ && (oz<0 || oz>=d))) continue;
+        const txA=parallelX?-Infinity:-ox*invX, txB=parallelX?Infinity:(w-ox)*invX;
+        const tzA=parallelZ?-Infinity:-oz*invZ, tzB=parallelZ?Infinity:(d-oz)*invZ;
         const txNear=Math.min(txA,txB), tzNear=Math.min(tzA,tzB);
         const t=Math.max(txNear,tyNear,tzNear,0)+1e-5;
         const end=Math.min(Math.max(txA,txB),tyFar,Math.max(tzA,tzB));
         if (end<t) continue;
         let x=Math.floor(ox+t*dx), y=Math.floor(oy+t*dy), z=Math.floor(oz+t*dz);
-        let tx=((ix>0 ? x+1 : x)-ox)*invX, ty=(y-oy)*invY, tz=((iz>0 ? z+1 : z)-oz)*invZ;
+        let tx=parallelX?Infinity:((ix>0 ? x+1 : x)-ox)*invX, ty=(y-oy)*invY;
+        let tz=parallelZ?Infinity:((iz>0 ? z+1 : z)-oz)*invZ;
         let face=tyNear>=txNear && tyNear>=tzNear ? 1 : txNear>tzNear ? 0 : 2;
         while (y>=y0 && y<y1 && x>=0 && x<w && z>=0 && z<d) {
           const index=x+w*(z+d*y), material=grid[index];
@@ -218,10 +223,14 @@ globalThis.lanternAsset = {"width":36,"height":45,"depth":36,"fault":{"x":18,"y"
     const angle=view.angle||0, sy=Math.sin(angle), cy=Math.cos(angle);
     const project=(x,y,z) => [cx+s*(x*cy-z*sy),centerY+s*((x*sy+z*cy)*sp-(y-pivotY)*cp)];
     const lit=view.mode==='lit', closing=view.mode==='closing';
-    const split=(view.mode==='scan'||closing) && view.layer<asset.height-1;
-    const layer=split?Math.min(asset.height,Math.max(1,view.layer+1)):asset.height;
     const progress=closing?Math.min(1,Math.max(0,view.progress||0)):0;
-    const blend=progress*progress*(3-2*progress), opening=split?1-blend:0;
+    const blend=progress*progress*(3-2*progress);
+    const scanHeight=Math.min(asset.height,Math.max(1,view.layer+1));
+    // Reassemble at the voxel boundaries, sharing the intact lamp's origin throughout.
+    const layer=(view.mode==='scan'||closing)
+      ? scanHeight+Math.round((asset.height-scanHeight)*blend)
+      : asset.height;
+    const split=layer<asset.height, opening=split?1-blend:0;
     const stamp=[Math.round(angle*1300),layer,lit].join('/');
     if(cache.stamp!==stamp) {
       cast(cache.body,asset,cache,angle,0,layer,lit,false,split);
@@ -231,20 +240,20 @@ globalThis.lanternAsset = {"width":36,"height":45,"depth":36,"fault":{"x":18,"y"
     const [glowX,glowY]=project(0,18.4,0);
     if(lit)halo(ctx,glowX,glowY,s*28,'rgba(248,149,48,.27)','rgba(248,149,48,0)');
     drawFloor(ctx,project,s,lit);
-    const drawArt=(el,dx,dy,alpha) => {
+    const drawArt=(el,alpha) => {
       ctx.globalAlpha=alpha; ctx.imageSmoothingEnabled=false;
-      ctx.drawImage(el,cx-artW*s/artScale/2+dx,centerY-artH*s/artScale/2+dy,artW*s/artScale,artH*s/artScale);
+      ctx.drawImage(el,cx-artW*s/artScale/2,centerY-artH*s/artScale/2,artW*s/artScale,artH*s/artScale);
       ctx.globalAlpha=1;
     };
     if(split && opening>.001) {
-      const plane=[[-19,-19],[19,-19],[19,19],[-19,19]].map(([x,z])=>project(x,layer-.15,z));
+      const plane=[[-19,-19],[19,-19],[19,19],[-19,19]].map(([x,z])=>project(x,layer,z));
       ctx.globalAlpha=opening;
       polygon(ctx,plane,'rgba(85,203,172,.065)','rgba(99,228,191,.53)');
       ctx.globalAlpha=1;
     }
-    drawArt(cache.body.el,0,0,1);
+    drawArt(cache.body.el,1);
     if(split) {
-      drawArt(cache.lid.el,5*s*opening,-7*s*opening,1-.83*opening);
+      drawArt(cache.lid.el,1-.83*opening);
     }
     if(lit) {
       const flicker=.97+.03*Math.sin((view.time||0)*.007);
