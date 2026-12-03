@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#121715">
+<title>像素 CT 修理铺 · 铜皮风暴灯</title>
+<style>:root{color-scheme:dark;--base:#121715;--card:#1b211e;--frame:#364139;--line:#344037;--light:#f4eee1;--text:#d6d8c9;--muted:#a2b0a4;--amber:#ffc582;--teal:#a6d3bb;--mono:"IBM Plex Mono","SFMono-Regular",Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--text);font-family:"DM Sans","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.mast{border-bottom:1px solid #333e36;background:#181e1a}.mast-inner,main{width:min(1216px,calc(100% - clamp(36px,8vw,132px)));margin:auto}
+.mast-inner{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px}.brand b{font-size:18px;letter-spacing:1px;color:#f2e9d9;font-weight:720}.brand small{display:block;margin-top:4px;font:9px/1 var(--mono);letter-spacing:1.9px;color:#a9b7a8}
+.stamp{width:40px;height:40px;display:grid;place-content:center;background:#efb879;color:#202620;border:1px solid #ffd4a0;border-radius:5px;box-shadow:inset 0 -2px #b88754}.stamp i{width:4px;height:4px;transform:translate(-8px,-12px);background:transparent;box-shadow:4px 0,8px 0,12px 0,0 4px,16px 4px,0 8px,16px 8px,4px 8px,8px 8px,12px 8px,0 12px,16px 12px,0 16px,8px 16px,16px 16px,0 20px,4px 20px,8px 20px,12px 20px,16px 20px,-4px 24px,0 24px,4px 24px,8px 24px,12px 24px,16px 24px,20px 24px}
+.reset,.slide-control button{background:#212923;color:#d3dacf;border:1px solid #435044;border-radius:4px}.reset{font-size:13px;padding:7px 13px;white-space:nowrap}.reset span{font-size:19px;vertical-align:-1px;margin-right:3px}.reset:hover,.slide-control button:hover{border-color:#a5b29c;background:#323e33}
+main{padding:31px 0 24px}.intro{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:22px}.eyebrow{font-size:12px;letter-spacing:2px;color:var(--amber);display:flex;align-items:center;gap:8px;font-weight:600}.eyebrow i{display:inline-block;width:14px;height:9px;background:repeating-linear-gradient(110deg,var(--amber) 0 2px,transparent 2px 4px)}.eyebrow span{font:12px var(--mono);letter-spacing:1px;color:#a29980}h1{font-size:clamp(36px,3.5vw,56px);line-height:1.2;margin:7px 0 0;color:var(--light);font-weight:720;letter-spacing:-1.6px}.condition{border:1px solid #6b5138;color:#efbd87;background:#2c261d;display:flex;gap:9px;align-items:center;padding:7px 12px;font-size:13px;border-radius:4px}.condition i,.signal i{height:7px;width:7px;border-radius:50%;background:#f5b974;box-shadow:0 0 9px #f7ad5845}.bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(268px,29%);gap:15px}.monitor,.instrument{min-width:0;background:var(--card);border:1px solid var(--frame);border-radius:7px;overflow:hidden}.monitor,.instrument{display:flex;flex-direction:column}
+.bar{height:48px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);flex:none}.bar h2{display:flex;align-items:center;gap:10px;margin:0;font-size:15px;color:#e3e6d9;font-weight:650}.mono{font:12px var(--mono);color:#9cab9e;letter-spacing:.5px}.reticle{position:relative;width:14px;height:14px;background:linear-gradient(90deg,#d4b78f 2px,transparent 2px 12px,#d4b78f 12px) 0 0 / 100% 4px,linear-gradient(90deg,#d4b78f 2px,transparent 2px 12px,#d4b78f 12px) 0 100% /100% 4px;background-repeat:no-repeat;border-top:1px solid #d4b78f;border-bottom:1px solid #d4b78f}.reticle:after{content:"";position:absolute;inset:4px;background:#d4b78f}.scanicon{width:16px;height:12px;background:repeating-linear-gradient(0deg,#acd7b9 0 2px,transparent 2px 5px);transform:skewY(-14deg)}
+.viewport{position:relative;flex:1;min-height:340px;isolation:isolate;background:radial-gradient(ellipse at 50% 63%,#39413a33,transparent 67%),repeating-linear-gradient(0deg,#75857210 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,#75857210 0 1px,transparent 1px 28px),#151c18}.viewport canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;image-rendering:pixelated}.viewport canvas:active{cursor:grabbing}.corner{position:absolute;width:10px;height:10px;pointer-events:none;border-color:#687669;border-style:solid;opacity:.8}.tl{top:13px;left:13px;border-width:1px 0 0 1px}.tr{top:13px;right:13px;border-width:1px 1px 0 0}.bl{bottom:13px;left:13px;border-width:0 0 1px 1px}.br{bottom:13px;right:13px;border-width:0 1px 1px 0}.viewport-note{position:absolute;bottom:15px;left:30px;color:#9aa99a;font:12px var(--mono);pointer-events:none}.viewport-note strong{color:#d8cfb8;font-weight:500;display:inline-block;min-width:4ch}.controls{display:flex;align-items:center;gap:20px;border-top:1px solid var(--line);height:43px;padding:0 18px;flex:none;font-size:12px;color:#b0bcaf}.controls b{display:inline-block;color:#e0d7bd;font:16px var(--mono);margin-right:4px}.layerCount{margin-left:auto;color:#9da99b;font:12px var(--mono)}
+.scan-content{padding:15px 18px 0}.slice-heading,.slide-control,.signal{display:flex;align-items:center}.slice-heading{justify-content:space-between;margin-bottom:10px}.slice-heading label{color:var(--muted);font-size:13px}.counter{font:12px var(--mono);color:#98a59a}.counter strong{color:#dde6d9;font-size:20px;font-weight:500;letter-spacing:-1px}.scan-screen{width:100%;height:clamp(154px,22vh,220px);background:#111a16;border:1px solid #34443a;border-radius:3px;overflow:hidden}.scan-screen canvas{width:100%;height:100%;display:block;touch-action:manipulation;cursor:crosshair}
+.slide-control{gap:11px;margin:12px 0 8px}.slide-control button{height:30px;width:32px;padding:0;font:18px var(--mono);flex:none}.slide-control input{flex:1;min-width:0;accent-color:#abd4b9;cursor:pointer}.signal{color:var(--teal);gap:7px;font-size:12px;min-height:25px}.trace{font:24px/.9 var(--mono)}.order{padding:13px 18px 18px;margin-top:auto}.order p{border-top:1px solid var(--line);padding-top:12px;margin:0 0 12px;font-size:14px;line-height:1.55;color:#d5dbc9;min-height:46px}#action{display:block;width:100%;border:1px solid #ffcd91;border-radius:4px;padding:10px 12px;background:#efb879;color:#292319;font-size:15px;font-weight:700;letter-spacing:1px;min-height:42px}#action:hover{background:#ffd296}#action:active{transform:translateY(1px)}#action:disabled{opacity:.65}
+.sequence{margin-top:16px;padding:16px 0;display:flex;align-items:center;border-top:1px solid var(--line);gap:28px}.process-title{color:#c3cbbf;font-size:13px;font-weight:600}.sequence ol{display:flex;align-items:center;gap:0;list-style:none;margin:0;padding:0}.sequence li{display:flex;align-items:center;gap:7px;color:#8c9a8e;font-size:13px}.sequence li+li:before{content:"";width:24px;height:1px;background:#425044;margin:0 10px 0 5px}.sequence li i{height:7px;width:7px;border:1px solid #718274}.sequence li.active{color:var(--amber)}.sequence li.active i{background:var(--amber);border-color:var(--amber)}.sequence li.done{color:var(--teal)}.sequence li.done i{background:var(--teal);border-color:var(--teal)}
+[data-mode="lit"] .condition{background:#26372b;border-color:#526f55;color:#bde5a4}[data-mode="lit"] .condition i{background:#c3e7a4}
+@media(min-height:850px) and (min-width:800px){main{padding-top:40px}.viewport{min-height:460px}.intro{margin-bottom:28px}.scan-screen{height:220px}.scan-content{padding-top:20px}.order{padding-bottom:20px}}
+@media(max-width:740px){.mast-inner,main{width:calc(100% - 28px)}.mast-inner{height:61px}.brand b{font-size:16px}.stamp{width:34px;height:34px}main{padding-top:22px}.intro{margin-bottom:14px}.bench{grid-template-columns:1fr;gap:12px}.viewport{height:clamp(270px,55vw,390px);min-height:0;flex:auto}.instrument{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.instrument .bar{grid-column:1/-1}.scan-content{padding:12px}.scan-screen{height:145px}.order{align-self:center;padding:12px;margin:0}.order p{border:0;padding:0}.bar{height:40px;padding:0 12px}.controls{height:36px;padding:0 12px}.reset{padding:4px 10px}.sequence{gap:14px}.sequence li{font-size:12px}.sequence li+li:before{width:11px;margin:0 3px 0 0}.condition{padding:5px 8px}.slide-control{gap:5px}.sequence{flex-wrap:wrap}.signal{line-height:1.45}.layerCount{font-size:11px}}
+</style>
+
+
+
+</head>
+<body>
+<div id="app" data-mode="inspect">
+<header class="mast"><div class="mast-inner"><div class="brand"><div class="stamp" aria-hidden="true"><i></i></div><div><b>像素 CT 修理铺</b><small>PIXEL REPAIR WORKSHOP</small></div></div>
+<button id="reset" type="button" class="reset"><span aria-hidden="true">↺</span> 重新检修</button></div></header>
+<main>
+<div class="intro"><div><div class="eyebrow"><i></i> 维修工单 <span>/ 001</span></div><h1>铜皮风暴灯</h1></div>
+<div class="condition"><i></i><span id="status" aria-live="polite">电路断开</span></div></div>
+<div class="bench">
+<section class="monitor" aria-labelledby="viewTitle">
+<div class="bar"><h2 id="viewTitle"><i class="reticle"></i> 实物检视</h2><span class="mono" id="modeLabel">外观模式</span></div>
+<div class="viewport"><canvas id="scene" tabindex="0" aria-label="风暴灯三维检视。左右拖动或按方向键旋转，滚轮扫描截面。"></canvas><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><span class="viewport-note">旋转角 <strong id="angle">0°</strong></span></div>
+<div class="controls"><span><b aria-hidden="true">↔</b> 拖动旋转</span><span><b aria-hidden="true">↕</b> 滚轮扫描</span><span class="layerCount">45 层体素</span></div>
+</section>
+<section class="instrument" aria-labelledby="scanTitle">
+<div class="bar"><h2 id="scanTitle"><i class="scanicon"></i> CT 扫描仪</h2><span class="mono">XZ</span></div>
+<div class="scan-content">
+<div class="slice-heading"><label for="layer">水平截面</label><div class="counter"><strong id="layerValue">12</strong><span> / 45</span></div></div>
+<div class="scan-screen"><canvas id="slice" tabindex="0" aria-label="当前水平截面，可点击断点补线"></canvas></div>
+<div class="slide-control"><button id="minus" type="button" aria-label="降低一层">−</button><input id="layer" type="range" min="0" max="44" value="11" step="1" aria-label="扫描层高"><button id="plus" type="button" aria-label="升高一层">+</button></div>
+<div class="signal"><span class="trace" aria-hidden="true">∿</span><span id="signal">等候扫描</span></div></div>
+<div class="order"><p id="hint" aria-live="polite">从底座开始，逐层检查铜线。</p><button id="action" type="button">开始扫描</button></div>
+</section>
+</div>
+<footer class="sequence" aria-label="维修进度"><span class="process-title">检修流程</span><ol><li id="step1" class="active"><i></i> 外观检查</li><li id="step2"><i></i> 扫描补线</li><li id="step3"><i></i> 合拢点亮</li></ol></footer>
+</main>
+</div><script>// Ink Studio signed-field sample. Horizontal XZ slices ordered floor to handle.
+globalThis.lanternAsset = {"width":36,"height":45,"depth":36,"fault":{"x":18,"y":8,"z":18},"start":{"x":11,"y":8,"z":18},"end":{"x":24,"y":8,"z":18},"materials":{"iron":1,"darkCopper":2,"copper":3,"brass":4,"patina":5,"ceramic":6,"glassEdge":7,"wick":8,"wire":9,"terminal":10},"slices":"/wApAAIBEAACARAAAwEOAAMBEQACAQ4AAgH/AP8ADAACAQ4AAgERAAMBDgADARAAAgEQAAIB/wClAAQBHAAMARYAEAETABIBEQAUAQ8AFgENABgBCwAaAQoAGgEJABwBCAAcAQgAHAEIABwBBwAeAQYAHgEGAB4BBgAeAQcAHAEIABwBCAAcAQgAHAEJABoBCgAaAQsAGAENABYBDwAUAREAEgETABABFgAMARwABAH4AAQCHAAMAhYAEAITABICEQAUAg8AFgINAAgCCAEIAgsACAIKAQgCCgAGAg4BBgIJAAcCDgEHAggABgIQAQYCCAAFAhIBBQIIAAUCEgEFAgcABgISAQYCBgAGAhIBBgIGAAYCEgEGAgYABgISAQYCBwAFAhIBBQIIAAUCEgEFAggABgIQAQYCCAAHAg4BBwIJAAYCDgEGAgoACAIKAQgCCwAIAggBCAINABYCDwAUAhEAEgITABACFgAMAhwABALSAAgEGQAOBBQAEgQRAAYECAIGBA8ABQQMAgUEDQAEBBACBAQLAAQEEgIEBAkABAQGAggABgIEBAgAAwQGAgoABgIDBAcABAQEAg4ABAIEBAYAAwQFAg4ABQIDBAYAAwQEAhAABAIDBAUAAwQEAhIABAIDBAQAAwQEAhIABAIDBAQAAwQEAhIABAIDBAQAAwQEAhIABAIDBAQAAwQEAhIABAIDBAQAAwQEAhIABAIDBAQAAwQEAhIABAIDBAQAAwQEAhIABAIDBAUAAwQEAhAABAIDBAYAAwQFAg4ABQIDBAYABAQEAg4ABAIEBAcAAwQGAgoABgIDBAgABAQGAggABgIEBAkABAQSAgQECwAEBBACBAQNAAUEDAIFBA8ABgQIAgYEEQASBBQADgQZAAgErQAGAhsAAQIKAwECFgABAg4DAQISAAECEgMBAg8AAQIFAwoCBQMBAg0AAQIEAw4CBAMBAgsAAQIEAxACBAMBAgoABAMFAggABQIEAwkAAQIDAwUCCgAFAgMDAQIIAAMDBAIOAAQCAwMHAAECAwMEAg4ABAIDAwECBgADAwQCEAAEAgMDBgADAwMCEgADAgMDBQABAgMDAwISAAMCAwMBAgQAAQIDAwMCEgADAgMDAQIEAAECAwMDAhIAAwIDAwIEAwABAgMDAwISAAMCAwMBAgQAAQIDAwMCEgADAgMDAQIEAAECAwMDAhIAAwIDAwECBQADAwMCEgADAgMDBgADAwQCEAAEAgMDBgABAgMDBAIOAAQCAwMBAgcAAwMEAg4ABAIDAwgAAQIDAwUCCgAFAgMDAQIJAAQDBQIIAAUCBAMKAAECBAMQAgQDAQILAAECBAMOAgQDAQINAAECBQMKAgUDAQIPAAECEgMBAhIAAQIOAwECFgABAgoDAQIbAAYC0gAGAhsADAIWABACEwASAhAAFgIOABYCDQAIAggACAILAAgCCgAIAgoABgIOAAYCCQAHAg4ABwIIAAYCEAAGAggABQISAAUCBwAGAhIABgIBAQUABgISAAYCAgQEAAYCEgAGAgIEBAAGAhIABgICBAQABgISAAYCAQEFAAYCEgAGAgcABQISAAUCCAAGAhAABgIIAAcCDgAHAgkABgIOAAYCCgAIAgoACAILAAgCCAAIAg0AFgIOABYCEAASAhMAEAIWAAwCGwAGAvgAAgEeAAoBGAADAQgCAwEUAAMBDAIDAREAAgEQAgIBDwACARICAgENAAIBBgIIAAYCAgEMAAEBBgIKAAYCAQELAAIBBAIOAAQCAgEKAAEBBQIOAAUCAQEJAAIBBAIQAAQCAgEIAAEBBAISAAQCAQEIAAEBBAISAAQCAwEGAAEBBAISAAQCAgECBAQAAgEEAhIABAICAQEEAQUEAAIBBAISAAQCAgECBAUAAQEEAhIABAIDAQYAAQEEAhIABAIBAQgAAQEEAhIABAIBAQgAAgEEAhAABAICAQkAAQEFAg4ABQIBAQoAAgEEAg4ABAICAQsAAQEGAgoACAILAAIBBgIIAAkCDAACARACBgQNAAIBEAICAREAAwEMAgMBFAADAQgCAwEYAAoBHgACAf8AHQAGAhsADAIWABACEwASAhEAFAIPAAcCCAAHAg0ABwIKAAcCDAAFAg4ABQILAAYCDgAGAgoABQIQAAUCCgAEAhIABAIJAAUCBwAEBgcABQICAQYABQIGAAYGBgAFAgEBAgQFAAUCBgACBgIAAgYGAAUCAQECBAUABQIGAAIGAgACBgYABQIBAQIEBQAFAgYABgYGAAUCAgEGAAUCBwAEBgcABQIJAAQCEgAEAgoABQIQAAUCCgAGAg4ABgILAAUCDgAFAgwABwIKAAgCDAAHAggACQINABECAgQCBQIEDgASAhMAEAIWAAwCGwAGAv8AQAAEAh0ACgIYAA4CFAASAhEAFAIPAAcCCAAHAg4ABgIKAAYCDQAFAg4ABQIMAAUCDgAFAgsABQIQAAUCCgAEAhIABAIKAAQCBwAEBgcABAIJAAUCBgAGBgYABQICAQYABQIDCgMAAgYCAAIGAwACCgEABQICAQYABQIBCggJAQAHCQEABQICAQYABQIDCgMABgYDAAIKAQAFAgkABAIHAAQGBwAEAgoABAISAAQCCgAFAhAABQILAAUCDgAFAgwABQIOAAUCDQAGAgoABgIOAAcCCAAHAg8AFAIRABICFAAOAhgACgIdAAQC/wBiAAECCAMBAhgAAQIMAwECFQAEAwgCBAMTAAMDDAIDAxEAAwMDAggAAwIDAw8AAwMDAgoAAwIDAw0AAQICAwICDgACAgIDAQIMAAIDAwIOAAMCAgMLAAECAgMCAhAAAgICAwECCgACAwICEgACAgIDCgACAwICBwAEBgcAAgICAwoAAgMCAgYABgYGAAICAgMKAAIDAgIGAAIGAgACBgYAAgICAwoAAgMCAgYAAgYCAAIGBgACAgIDCgACAwICBgAGBgYAAgICAwoAAgMCAgcABAYHAAICAgMKAAIDAgISAAICAgMKAAECAgMCAhAAAgICAwECCwACAwMCDgADAgIDDAABAgIDAgIOAAICAgMBAg0AAwMDAgoAAwIDAw8AAwMDAggAAwIDAxEAAwMMAgMDEwAEAwgCBAMVAAECDAMBAhgAAQIIAwEC/wCoAAgCGgAMAhYAEAITAAUCCAAFAhEAAgICAwECCgABAgIDAgIQAAICAQMOAAEDAgIPAAQCDgAEAg4AAwIQAAMCDQADAhIAAwIMAAMCBwAEBgcAAwIMAAMCBgAGBgYAAwIMAAMCBgACBgIAAgYGAAMCDAADAgYAAgYCAAIGBgADAgwAAwIGAAYGBgADAgwAAwIHAAQGBwADAgwAAwISAAMCDQADAhAAAwIOAAQCDgAEAg8AAgIBAw4AAQMCAhAAAgICAwECCgABAgIDAgIRAAUCCAAFAhMAEAIWAAwCGgAIAv8A8QAIARoADAEWAAEDDgEBAxMAAwMMAQMDEgABAQEDDgEBAwEBEQAUARAACQECAAkBDwAIAQYACAEOAAcBAgAEBgIABwEOAAcBAQAGBgEABwEOAAYBAgACBgIAAgYCAAYBDgAGAQIAAgYCAAIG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EwABBA4AAQT/AP8AWQAKAxkADAMWAAEEDgMBBBMAAwQDAwYCAwMDBBIAAQMDBAoCAwQBAxEAAwMBBAwCAQQDAw8ABAMOAgQDDgAEAw4CBAMOAAMDEAIDAw4AAwMQAgMDDgADAxACAwMOAAMDEAIDAw4AAwMQAgMDDgADAxACAwMOAAQDDgIEAw4ABAMOAgQDDwADAwEEDAIBBAMDEQABAwMECgIDBAEDEgADBAMDBgIDAwMEEwABBA4DAQQWAAwDGQAKA/8A/wAUAAoCGQAMAhYAEAITAAECAgQMAgIEAQISAAECAgQMAgIEAQIRABQCDwAWAg4AFgIOABYCDgAWAg4AFgIOABYCDgAWAg4AFgIOABYCDgAWAg8AFAIRAAECAgQMAgIEAQISAAECAgQMAgIEAQITABACFgAMAhkACgL/APMAAgQeAAoEGAAOBBUABAQIAgQEEwADBAEBAgIBAQQCAQECAgEBAwQRAAMEAgIBAQgCAQECAgMEEAACBAEBDgIBAQIEDwADBAECAQEMAgEBAQIDBA4AAgQSAgIEDgACBAECAQEOAgEBAQICBA4AAgQSAgIEDQADBBICAwQMAAMEEgIDBA0AAgQSAgIEDgACBAECAQEOAgEBAQICBA4AAgQSAgIEDgADBAECAQEMAgEBAQIDBA8AAgQBAQ4CAQECBBAAAwQCAgEBCAIBAQICAwQRAAMEAQECAgEBBAIBAQICAQEDBBMABAQIAgQEFQAOBBgACgQeAAIE/wD/ABoABgIcAAoCGgACAgEABAIBAAICGAACAgEACAIBAAICFgAOAhQAAgIBAAwCAQACAhIAEgIRAAICAQAOAgEAAgIQABQCEAAUAhAAFAIQABQCEAACAgEADgIBAAICEQASAhIAAgIBAAwCAQACAhQADgIWAAICAQAIAgEAAgIYAAICAQAEAgEAAgIaAAoCHAAGAv8A/wCEAAYCHAAKAhkADAIXAA4CFQAQAhQAEAITABICEgASAhIAEgISABICEgASAhIAEgITABACFAAQAhUADgIXAAwCGQAKAhwABgL/AP8AywAIBBsAAgQGAgIEGQABBAoCAQQXAAEEDAIBBBUAAgQMAgIEFAABBA4CAQQUAAEEDgIBBBQAAQQOAgEEFAABBA4CAQQUAAEEDgIBBBQAAQQOAgEEFAACBAwCAgQVAAEEDAIBBBcAAQQKAgEEGQACBAYCAgQbAAgE/wD/AP8AOAAGAhwACgIaAAoCGQAMAhgADAIWAAMDCgIDAxQAAwMKAgMDFgAMAhgADAIZAAoCGgAKAhwABgL/AP8A/wCBAAYBHQACAQQCAgEbAAEBCAIBARkAAgEIAgIBGAABAQoCAQEWAAMDCgIDAxQAAwMKAgMDFgABAQoCAQEYAAIBCAICARkAAQEIAgEBGwACAQQCAgEdAAYB/wD/AP8ApQAGAx0ACAMbAAoDGgAKAxcAAgMBAAoDAQACAxQAAgMBAAoDAQACAxcACgMaAAoDGwAIAx0ABgP/AP8A/wD/AFUAAgMMAAIDFAACAwwAAgP/AP8A/wD/AOAAAgMMAAIDFAACAwwAAgP/AP8A/wD/AOEAAgMKAAIDFgACAwoAAgP/AP8A/wD/AOIAAwMIAAMDFgADAwgAAwP/AP8A/wD/AOMAAwMGAAMDGAADAwYAAwP/AP8A/wD/AOUACgMaAAoD/wD/AP8A/wDoAAYDHgAGA/8A/wD/AP8A/wD/AP8AigA="};
+</script><script>// Orthographic voxel ray traversal. Both pieces sample the same editable XZ slice volume.
+(() => {
+  'use strict';
+  const caches = new WeakMap();
+  const ink = [
+    [0,0,0], [63,65,61], [174,101,55], [211,133,75], [228,177,99],
+    [66,146,134], [188,174,143], [117,162,153], [81,58,38], [239,148,75], [180,139,77]
+  ];
+  const pitch = 0.32;
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const artScale = 3;
+  const artW = 178, artH = 190;
+  const pivotY = 22;
+
+  function prepare(canvas, asset, grid) {
+    const key = asset.fault.x + asset.width * (asset.fault.z + asset.depth * asset.fault.y);
+    const existing = caches.get(canvas);
+    if (existing && existing.grid === grid && existing.bridge === grid[key]) return existing;
+    const { width: w, depth: d, height: h } = asset;
+    const normals = new Int8Array(grid.length * 3);
+    const occ = (x,y,z) => x >= 0 && x < w && z >= 0 && z < d && y >= 0 && y < h && grid[x+w*(z+d*y)] ? 1 : 0;
+    // Smooth the local face normals just enough for turned metal to catch a continuous highlight.
+    for (let y=0; y<h; y++) for (let z=0; z<d; z++) for (let x=0; x<w; x++) {
+      const idx = x+w*(z+d*y);
+      if (!grid[idx]) continue;
+      let nx=0, ny=0, nz=0;
+      for (let u=-1; u<=1; u++) for (let v=-1; v<=1; v++) {
+        const weight = 3-Math.abs(u)-Math.abs(v);
+        nx += weight*(occ(x-1,y+u,z+v)-occ(x+1,y+u,z+v));
+        ny += weight*(occ(x+u,y-1,z+v)-occ(x+u,y+1,z+v));
+        nz += weight*(occ(x+u,y+v,z-1)-occ(x+u,y+v,z+1));
+      }
+      const len = Math.hypot(nx,ny,nz) || 1;
+      normals[idx*3] = 100*nx/len;
+      normals[idx*3+1] = 100*ny/len;
+      normals[idx*3+2] = 100*nz/len;
+    }
+    function raster() {
+      const el = document.createElement('canvas');
+      el.width=artW; el.height=artH;
+      const ctx=el.getContext('2d');
+      return {el,ctx,image:ctx.createImageData(artW,artH)};
+    }
+    const cache={grid,bridge:grid[key],normals,body:raster(),lid:raster(),stamp:''};
+    caches.set(canvas,cache);
+    return cache;
+  }
+
+  function cast(piece, asset, cache, yaw, y0, y1, lit, ghost, cut) {
+    const data=piece.image.data;
+    data.fill(0);
+    if (y0>=y1) { piece.ctx.putImageData(piece.image,0,0); return; }
+    const {width:w,depth:d}=asset;
+    const sy=Math.sin(yaw), cy=Math.cos(yaw);
+    const dx=-sy*cp, dy=-sp, dz=-cy*cp;
+    const invX=1/(Math.abs(dx)>1e-8 ? dx : 1e-8), invY=1/dy, invZ=1/(Math.abs(dz)>1e-8 ? dz : 1e-8);
+    const ix=dx<0?-1:1, iz=dz<0?-1:1;
+    const stepX=Math.abs(invX), stepY=Math.abs(invY), stepZ=Math.abs(invZ);
+    const grid=cache.grid, normals=cache.normals;
+    const lampLightX=0.28*sy-0.68*cy, lampLightZ=0.28*cy+0.68*sy;
+    const hx=lampLightX+sy*cp, hy=0.69+sp, hz=lampLightZ+cy*cp;
+    const halfLength=Math.hypot(hx,hy,hz);
+    for (let py=0; py<artH; py++) {
+      const v=(artH/2-py-0.5)/artScale;
+      const oy=pivotY+v*cp-dy*72;
+      const tyNear=(y1-oy)*invY, tyFar=(y0-oy)*invY;
+      if (tyFar<0) continue;
+      for (let px=0; px<artW; px++) {
+        const u=(px+0.5-artW/2)/artScale;
+        const ox=w/2+u*cy-v*sy*sp-dx*72, oz=d/2-u*sy-v*cy*sp-dz*72;
+        const txA=-ox*invX, txB=(w-ox)*invX, tzA=-oz*invZ, tzB=(d-oz)*invZ;
+        const txNear=Math.min(txA,txB), tzNear=Math.min(tzA,tzB);
+        const t=Math.max(txNear,tyNear,tzNear,0)+1e-5;
+        const end=Math.min(Math.max(txA,txB),tyFar,Math.max(tzA,tzB));
+        if (end<t) continue;
+        let x=Math.floor(ox+t*dx), y=Math.floor(oy+t*dy), z=Math.floor(oz+t*dz);
+        let tx=((ix>0 ? x+1 : x)-ox)*invX, ty=(y-oy)*invY, tz=((iz>0 ? z+1 : z)-oz)*invZ;
+        let face=tyNear>=txNear && tyNear>=tzNear ? 1 : txNear>tzNear ? 0 : 2;
+        while (y>=y0 && y<y1 && x>=0 && x<w && z>=0 && z<d) {
+          const index=x+w*(z+d*y), material=grid[index];
+          if (material) {
+            const offset=4*(px+py*artW);
+            const cap=cut && face===1 && y===y1-1;
+            const nx=cap?0:0.72*normals[index*3]/100+(face===0?-0.28*ix:0);
+            const ny=cap?1:0.72*normals[index*3+1]/100+(face===1?0.28:0);
+            const nz=cap?0:0.72*normals[index*3+2]/100+(face===2?-0.28*iz:0);
+            const n=Math.hypot(nx,ny,nz)||1;
+            const light=Math.max(0,(nx*lampLightX+ny*0.69+nz*lampLightZ)/n);
+            const spec=Math.pow(Math.max(0,(nx*hx+ny*hy+nz*hz)/(n*halfLength)),9);
+            const metal=material>=2 && material<=4;
+            const grain=((x*11+y*17+z*3)%13)/110;
+            let value=0.46+0.61*light+grain;
+            if (cap) value=0.92+grain;
+            const glow=lit ? Math.max(0,1-Math.hypot(x-w/2,(y-18)*0.75,z-d/2)/16) : 0;
+            const color=ink[material];
+            const gleam=spec*(metal ? 69 : material===7 ? 84 : 15);
+            let r=color[0]*value+gleam+glow*59, g=color[1]*value+gleam*0.88+glow*18, b=color[2]*value+gleam*0.68;
+            if (material===8 && lit) {r=255;g=y>17?223:166;b=y>18?144:69;}
+            if (ghost) {
+              const l=(r+g+b)/3;
+              r=0.52*r+0.48*(38+l*0.37); g=0.48*g+0.52*(81+l*0.42); b=0.48*b+0.52*(77+l*0.42);
+            }
+            data[offset]=r; data[offset+1]=g; data[offset+2]=b; data[offset+3]=255;
+            break;
+          }
+          if (tx<=ty && tx<=tz) { x+=ix;tx+=stepX;face=0; }
+          else if (ty<=tz) {y--;ty+=stepY;face=1;}
+          else {z+=iz;tz+=stepZ;face=2;}
+        }
+      }
+    }
+    piece.ctx.putImageData(piece.image,0,0);
+  }
+
+  function oval(ctx,x,y,rx,ry,fill,stroke) {
+    ctx.beginPath(); ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}
+  }
+  function polygon(ctx,points,fill,stroke) {
+    ctx.beginPath();ctx.moveTo(...points[0]);
+    for(const pt of points.slice(1))ctx.lineTo(...pt);
+    ctx.closePath();
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}
+  }
+  function halo(ctx,x,y,r,center,edge) {
+    const gradient=ctx.createRadialGradient(x,y,0,x,y,r);
+    gradient.addColorStop(0,center);gradient.addColorStop(1,edge);
+    ctx.fillStyle=gradient; ctx.fillRect(x-r,y-r,2*r,2*r);
+  }
+  function drawFloor(ctx,project,s,lit) {
+    const [x,y]=project(0,0,0), r=23*s;
+    ctx.lineWidth=1;
+    oval(ctx,x,y+2*s,r,r*sp,'rgba(3,10,11,.58)',null);
+    oval(ctx,x,y,r,r*sp,'rgba(27,36,34,.85)','rgba(141,156,145,.32)');
+    oval(ctx,x,y,r*0.90,r*sp*0.90,null,'rgba(127,150,136,.23)');
+    for (let i=0;i<72;i++) {
+      const a=i*Math.PI/36, length=i%6===0?.07:.026;
+      ctx.beginPath();ctx.moveTo(x+r*Math.cos(a),y+r*sp*Math.sin(a));
+      ctx.lineTo(x+r*(1-length)*Math.cos(a),y+r*sp*(1-length)*Math.sin(a));
+      ctx.strokeStyle=i%6===0?'#818e7f':'#49564c';ctx.stroke();
+    }
+    oval(ctx,x+s,y+s*0.6,r*0.68,r*sp*0.72,'rgba(4,9,8,.77)',null);
+    if(lit) {
+      ctx.save();ctx.translate(x,y);ctx.scale(1,sp*1.2);
+      halo(ctx,0,0,r,'rgba(239,156,64,.72)','rgba(239,156,64,0)');ctx.restore();
+    }
+  }
+
+  globalThis.drawLantern = function drawLantern(canvas,asset,grid,view) {
+    const cache=prepare(canvas,asset,grid);
+    const boxW=canvas.clientWidth || 600, boxH=canvas.clientHeight || 470;
+    // The object is deliberately drawn on a low-resolution art grid; the instrument marks stay fine.
+    const dpr=Math.min(globalThis.devicePixelRatio||1,1.75);
+    const w=Math.round(boxW*dpr), h=Math.round(boxH*dpr);
+    if(canvas.width!==w || canvas.height!==h){canvas.width=w;canvas.height=h;}
+    const ctx=canvas.getContext('2d');
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,boxW,boxH);
+    const s=Math.min(boxH/61,boxW/54);
+    const cx=boxW/2, centerY=boxH*0.486;
+    const angle=view.angle||0, sy=Math.sin(angle), cy=Math.cos(angle);
+    const project=(x,y,z) => [cx+s*(x*cy-z*sy),centerY+s*((x*sy+z*cy)*sp-(y-pivotY)*cp)];
+    const lit=view.mode==='lit', closing=view.mode==='closing';
+    const split=(view.mode==='scan'||closing) && view.layer<asset.height-1;
+    const layer=split?Math.min(asset.height,Math.max(1,view.layer+1)):asset.height;
+    const progress=closing?Math.min(1,Math.max(0,view.progress||0)):0;
+    const blend=progress*progress*(3-2*progress), opening=split?1-blend:0;
+    const stamp=[Math.round(angle*1300),layer,lit].join('/');
+    if(cache.stamp!==stamp) {
+      cast(cache.body,asset,cache,angle,0,layer,lit,false,split);
+      if(split) cast(cache.lid,asset,cache,angle,layer,asset.height,false,false,false);
+      cache.stamp=stamp;
+    }
+    const [glowX,glowY]=project(0,18.4,0);
+    if(lit)halo(ctx,glowX,glowY,s*28,'rgba(248,149,48,.27)','rgba(248,149,48,0)');
+    drawFloor(ctx,project,s,lit);
+    const drawArt=(el,dx,dy,alpha) => {
+      ctx.globalAlpha=alpha; ctx.imageSmoothingEnabled=false;
+      ctx.drawImage(el,cx-artW*s/artScale/2+dx,centerY-artH*s/artScale/2+dy,artW*s/artScale,artH*s/artScale);
+      ctx.globalAlpha=1;
+    };
+    if(split && opening>.001) {
+      const plane=[[-19,-19],[19,-19],[19,19],[-19,19]].map(([x,z])=>project(x,layer-.15,z));
+      ctx.globalAlpha=opening;
+      polygon(ctx,plane,'rgba(85,203,172,.065)','rgba(99,228,191,.53)');
+      ctx.globalAlpha=1;
+    }
+    drawArt(cache.body.el,0,0,1);
+    if(split) {
+      drawArt(cache.lid.el,5*s*opening,-7*s*opening,1-.83*opening);
+    }
+    if(lit) {
+      const flicker=.97+.03*Math.sin((view.time||0)*.007);
+      halo(ctx,glowX,glowY,7.5*s*flicker,'rgba(255,190,79,.43)','rgba(255,139,35,0)');
+    }
+    ctx.setTransform(1,0,0,1,0,0);
+  };
+})();
+</script><script>(() => {
+  'use strict';
+  function boot() {
+    const id = name => document.getElementById(name);
+    const scene = id('scene'), slice = id('slice'), range = id('layer'), app = id('app');
+    const asset = globalThis.lanternAsset;
+    const { width, height, depth, materials, fault } = asset;
+    const plane = width * depth;
+    const cellIndex = (x, y, z) => x + z * width + y * plane;
+    const pointIndex = point => cellIndex(point.x, point.y, point.z);
+    const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+    const digits = n => String(n).padStart(2, '0');
+    const data = atob(asset.slices);
+    const initial = new Uint8Array(plane * height);
+    let length = 0;
+    for (let i = 0; i < data.length; i += 2) {
+      const next = length + data.charCodeAt(i);
+      initial.fill(data.charCodeAt(i + 1), length, next);
+      length = next;
+    }
+    if (length !== initial.length) throw new Error('Invalid lantern slice archive');
+    const grid = initial.slice();
+    const initialAngle = Math.PI * 0.20;
+    const initialLayer = Math.min(height - 1, fault.y + 3);
+    const view = { angle: initialAngle, layer: initialLayer, mode: 'inspect', progress: 0, time: 0 };
+    let connected = false, raf = 0, closeTime = 0, lastLitDraw = 0;
+    let zoomed = false, cursor = null, wheelCarry = 0, wheelTime = 0, drag = null;
+    const stepIds = ['step1', 'step2', 'step3'];
+    const mutable = () => view.mode === 'inspect' || view.mode === 'scan';
+    range.min = '0'; range.max = String(height - 1); range.step = '1';
+    scene.tabIndex = 0; slice.tabIndex = 0;
+    scene.setAttribute('aria-label','风暴灯模型，可左右拖动旋转，滚轮或上下方向键逐层扫描');
+    slice.setAttribute('aria-label','水平切片，可点击断点补线，键盘方向键移动光标，回车补线');
+    const changedText = (node, text) => { if (node.textContent !== text) node.textContent = text; };
+    function pathIsConnected() {
+      const isConductive = i => grid[i] === materials.wire || grid[i] === materials.terminal;
+      const start = pointIndex(asset.start), end = pointIndex(asset.end);
+      if (!isConductive(start) || !isConductive(end)) return false;
+      const seen = new Uint8Array(grid.length), queue = [start];
+      seen[start] = 1;
+      function visit(i) {
+        if (!seen[i] && isConductive(i)) { seen[i] = 1; queue.push(i); }
+      }
+      for (let head = 0; head < queue.length; head++) {
+        const i = queue[head], x = i % width, z = Math.floor(i / width) % depth;
+        if (i === end) return true;
+        if (x > 0) visit(i - 1);
+        if (x < width - 1) visit(i + 1);
+        if (z > 0) visit(i - width);
+        if (z < depth - 1) visit(i + width);
+        if (i >= plane) visit(i - plane);
+        if (i < grid.length - plane) visit(i + plane);
+      }
+      return false;
+    }
+    function signalText() {
+      if (connected) return '回路已导通';
+      if (view.mode === 'inspect') return '待扫描';
+      const offset = view.layer - fault.y;
+      if (offset === 0) return '发现断点';
+      if (Math.abs(offset) <= 2) return offset > 0 ? '异常在下方' : '异常在上方';
+      return offset > 0 ? '向底座扫查' : '向上扫查';
+    }
+    function guide() {
+      if (view.mode === 'inspect') return '拖动查看灯体，向下滚动扫描底座。';
+      if (view.mode === 'closing') return '正在收拢切片，接通灯芯。';
+      if (view.mode === 'lit') return '灯芯已亮，修复完成。';
+      if (connected) return '两端已经导通，合拢灯体以通电。';
+      if (view.layer === fault.y) return '点击截面中两段铜线之间的缺口。';
+      return view.layer > fault.y ? '向下扫描，在底座里寻找断开的铜线。' : '铜线位于上方，向上扫描寻找断点。';
+    }
+    function updateUI() {
+      const { layer, mode } = view;
+      const number = digits(layer + 1);
+      const onFault = mode === 'scan' && layer === fault.y && !connected;
+      app.dataset.mode = mode;
+      app.dataset.connected = String(connected);
+      app.dataset.fault = String(onFault);
+      slice.dataset.layer = String(layer);
+      slice.dataset.editable = String(onFault);
+      slice.style.cursor = onFault ? 'crosshair' : '';
+      scene.style.cursor = drag ? 'grabbing' : 'grab';
+      stepIds.forEach((step, i) => {
+        const active = mode === 'inspect' ? 0 : (mode === 'scan' && !connected ? 1 : 2);
+        id(step).classList.toggle('active', i === active);
+        id(step).classList.toggle('done', i < active || mode === 'lit');
+      });
+      changedText(id('layerValue'), number);
+      changedText(id('status'), mode === 'lit' ? '灯芯已亮' : (connected ? '回路导通' : '电路断开'));
+      changedText(id('modeLabel'), { inspect: '外观检查', scan: '断层扫描', closing: '切片合拢', lit: '通电完成' }[mode]);
+      changedText(id('signal'), signalText());
+      changedText(id('hint'), guide());
+      changedText(id('action'), mode === 'inspect' ? '开始扫描' : mode === 'lit' ? '再次检修' :
+        mode === 'closing' ? '正在合拢' : connected ? '合拢点亮' : onFault ? (zoomed ? '查看完整截面' : '放大断点') : layer > fault.y ? '向下扫描一层' : '向上扫描一层');
+      id('action').disabled = mode === 'closing';
+      range.value = String(layer);
+      range.setAttribute('aria-valuetext', '第 ' + number + ' 层，共 ' + height + ' 层');
+      id('minus').disabled = !mutable() || layer === 0;
+      id('plus').disabled = !mutable() || layer === height - 1;
+      range.disabled = !mutable();
+      updateAngle();
+      paintSlice();
+      requestDraw();
+    }
+    function updateAngle() {
+      const degrees = (Math.round(view.angle * 180 / Math.PI) % 360 + 360) % 360;
+      changedText(id('angle'), String(degrees).padStart(3, '0') + '°');
+    }
+    function frame(now) {
+      raf = 0;
+      if (view.mode === 'closing') {
+        const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 180 : 1150;
+        view.progress = clamp((now - closeTime) / duration, 0, 1);
+        if (view.progress >= 1) {
+          view.mode = 'lit';
+          updateUI();
+        }
+      }
+      view.time = now;
+      if (view.mode !== 'lit' || now - lastLitDraw > 70) {
+        globalThis.drawLantern(scene, asset, grid, view);
+        if (view.mode === 'lit') lastLitDraw = now;
+      }
+      if (view.mode === 'closing' || (view.mode === 'lit' && !matchMedia('(prefers-reduced-motion: reduce)').matches)) requestDraw();
+    }
+    function requestDraw() { if (!raf) raf = requestAnimationFrame(frame); }
+    function setLayer(n) {
+      if (!mutable()) return;
+      view.layer = clamp(Math.round(n), 0, height - 1);
+      view.mode = 'scan';
+      zoomed = false; cursor = null;
+      updateUI();
+    }
+    function repair(x, z) {
+      if (view.mode !== 'scan' || connected) return;
+      if (view.layer !== fault.y || x !== fault.x || z !== fault.z) {
+        changedText(id('hint'), view.layer === fault.y ? '让铜线的两端相连。请点亮框内的缺口。' : guide());
+        return;
+      }
+      const index = cellIndex(x, view.layer, z);
+      if (grid[index] !== 0) return;
+      grid[index] = materials.wire;
+      connected = pathIsConnected();
+      if (!connected) grid[index] = 0;
+      cursor = null;
+      updateUI();
+    }
+
+    const colors = ['','#44877f','#5b9280','#9aa077','#d6b676','#519c87','#a2cbb7','#6ca5a2','#b98b56','#f6b55d','#d2d59a'];
+    function plotBox(w, h) {
+      const margin = Math.max(12, Math.min(w, h) * 0.105);
+      const pitch = Math.min((w - margin * 2) / width, (h - margin * 2) / depth) * (zoomed ? 2 : 1);
+      return { pitch, x: (w - width * pitch) / 2, z: (h - depth * pitch) / 2 };
+    }
+    function paintSlice() {
+      const w = slice.clientWidth, h = slice.clientHeight;
+      if (!w || !h) return;
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      if (slice.width !== Math.round(w*dpr) || slice.height !== Math.round(h*dpr)) {
+        slice.width = Math.round(w*dpr); slice.height = Math.round(h*dpr);
+      }
+      const ctx = slice.getContext('2d');
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      ctx.clearRect(0,0,w,h);
+      ctx.fillStyle = '#10231f'; ctx.fillRect(0,0,w,h);
+      const { pitch, x: left, z: top } = plotBox(w, h);
+      const xEnd = left + width*pitch, zEnd = top + depth*pitch;
+      ctx.lineWidth = 1;
+      function line(x1,y1,x2,y2,color) {
+        ctx.strokeStyle = color; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+      }
+      for (let i = 0; i <= width; i += 2) {
+        const x = left + i*pitch;
+        const color = i % 6 === 0 ? '#29413a' : '#1c332d';
+        line(x,top,x,zEnd,color);
+        if (i % 6 === 0) line(x,zEnd+3,x,zEnd+6,'#688374');
+      }
+      for (let i = 0; i <= depth; i += 2) {
+        const z = top + i*pitch;
+        line(left,z,xEnd,z,i % 6 === 0 ? '#29413a' : '#1c332d');
+        if (i % 6 === 0) line(left-5,z,left-2,z,'#688374');
+      }
+      const offset = view.layer * plane;
+      for (let z = 0; z < depth; z++) {
+        for (let x = 0; x < width; x++) {
+          const mat = grid[offset + z * width + x];
+          if (!mat) continue;
+          const px = left + x*pitch, pz = top + z*pitch;
+          ctx.fillStyle = colors[mat];
+          ctx.globalAlpha = 0.82 + 0.18 * (((x*7+z*3)%5)/4);
+          ctx.fillRect(px,pz,pitch+0.15,pitch+0.15);
+          if (mat === materials.wire || mat === materials.terminal) {
+            ctx.globalAlpha = 0.85; ctx.fillStyle = '#ffe2a2';
+            ctx.fillRect(px,pz+pitch*0.22,pitch,pitch*0.18);
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+      const onFault = view.mode === 'scan' && view.layer === fault.y && !connected;
+      const bracket = (cx, cy, radius, stub, color) => {
+        ctx.strokeStyle = color; ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        for (const dx of [-1,1]) for (const dy of [-1,1]) {
+          ctx.moveTo(cx+dx*(radius-stub),cy+dy*radius);
+          ctx.lineTo(cx+dx*radius,cy+dy*radius); ctx.lineTo(cx+dx*radius,cy+dy*(radius-stub));
+        }
+        ctx.stroke(); ctx.lineWidth = 1;
+      };
+      if (onFault) {
+        bracket(left+(fault.x+0.5)*pitch, top+(fault.z+0.5)*pitch, Math.max(pitch*1.45,7), 3.5, '#ffac60');
+      }
+      if (cursor && view.mode === 'scan' && !connected) {
+        bracket(left+(cursor.x+0.5)*pitch, top+(cursor.z+0.5)*pitch, pitch*0.59, 2.8, '#efffd0');
+      }
+      ctx.font = '8px ui-monospace,monospace';
+      ctx.fillStyle = '#7a9e8b'; ctx.textBaseline = 'middle';
+      ctx.fillText('X',xEnd+4,zEnd-1); ctx.fillText('Z',left+2,top-7);
+    }
+    function cellAt(event) {
+      const rect = slice.getBoundingClientRect();
+      const {pitch,x,z} = plotBox(slice.clientWidth,slice.clientHeight);
+      return { x: Math.floor((event.clientX - rect.left - x)/pitch), z: Math.floor((event.clientY - rect.top - z)/pitch) };
+    }
+    function reset() {
+      grid.set(initial); connected = false; zoomed = false; cursor = null; drag = null; wheelCarry = 0;
+      Object.assign(view,{mode:'inspect',progress:0,layer:initialLayer,angle:initialAngle});
+      updateUI();
+    }
+    function action() {
+      if (view.mode === 'lit') return reset();
+      if (view.mode === 'inspect') return setLayer(view.layer);
+      if (view.mode !== 'scan') return;
+      if (connected && pathIsConnected()) {
+        closeTime = performance.now(); view.progress = 0; view.mode = 'closing';
+        updateUI(); return;
+      }
+      if (view.layer === fault.y) {
+        zoomed = !zoomed;
+        slice.focus({preventScroll:true});
+        cursor = { x:fault.x, z:fault.z };
+        updateUI();
+      } else {
+        setLayer(view.layer + Math.sign(fault.y - view.layer));
+      }
+    }
+    function rotate(delta) { view.angle += delta; updateAngle(); requestDraw(); }
+    function scanWheel(event) {
+      if (!mutable()) return;
+      event.preventDefault();
+      const now = performance.now();
+      if (now-wheelTime > 200 || Math.sign(wheelCarry) !== Math.sign(event.deltaY)) wheelCarry = 0;
+      wheelTime = now;
+      const units = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 100 : 1;
+      wheelCarry += event.deltaY * units;
+      if (Math.abs(wheelCarry) >= 25) { setLayer(view.layer - Math.sign(wheelCarry)); wheelCarry = 0; }
+    }
+    scene.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0) return;
+      drag = { id:e.pointerId, x:e.clientX, y:e.clientY, angle:view.angle, layer:view.layer, axis:null };
+      scene.setPointerCapture(e.pointerId); scene.style.cursor = 'grabbing';
+    });
+    scene.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.axis && Math.hypot(dx,dy)>3) drag.axis = e.pointerType === 'touch' && Math.abs(dy)>Math.abs(dx)*1.4 ? 'scan' : 'rotate';
+      if (drag.axis === 'rotate') { view.angle = drag.angle + dx * 0.012; updateAngle(); lastLitDraw=0; requestDraw(); }
+      if (drag.axis === 'scan' && mutable()) {
+        const n = clamp(drag.layer - Math.trunc(dy / 14),0,height-1);
+        if (n !== view.layer) setLayer(n);
+      }
+    });
+    const endDrag = () => { drag=null; scene.style.cursor='grab'; };
+    scene.addEventListener('lostpointercapture',endDrag);
+    scene.addEventListener('pointercancel',endDrag);
+    for (const node of [scene,slice,range]) node.addEventListener('wheel',scanWheel,{passive:false});
+    scene.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') rotate(e.key === 'ArrowLeft' ? -Math.PI/12 : Math.PI/12);
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') setLayer(view.layer + (e.key === 'ArrowUp' ? 1 : -1));
+      else return;
+      e.preventDefault();
+    });
+    slice.addEventListener('pointerup',e => {
+      if (!e.isPrimary || e.button !== 0 || view.mode !== 'scan') return;
+      const pos=cellAt(e);
+      if (view.layer===fault.y) {
+        // The bracket has an expanded touch target around a single editable voxel.
+        const {pitch}=plotBox(slice.clientWidth,slice.clientHeight);
+        const tolerance = e.pointerType === 'touch' ? Math.max(14,1.5*pitch) : Math.max(6,1.45*pitch);
+        if (Math.hypot(pos.x-fault.x,pos.z-fault.z)*pitch <= tolerance) return repair(fault.x,fault.z);
+      }
+      repair(pos.x,pos.z);
+    });
+    slice.addEventListener('keydown',e => {
+      if (view.mode !== 'scan' || connected) return;
+      if (!cursor) cursor = {x:Math.floor(width/2),z:Math.floor(depth/2)};
+      if (e.key === 'Enter' || e.key === ' ') repair(cursor.x,cursor.z);
+      else if (e.key === 'ArrowLeft') cursor.x = Math.max(0, cursor.x-1);
+      else if (e.key === 'ArrowRight') cursor.x = Math.min(width-1,cursor.x+1);
+      else if (e.key === 'ArrowUp') cursor.z = Math.max(0,cursor.z-1);
+      else if (e.key === 'ArrowDown') cursor.z = Math.min(depth-1,cursor.z+1);
+      else return;
+      e.preventDefault(); paintSlice();
+    });
+    range.addEventListener('input',() => setLayer(Number(range.value)));
+    id('minus').addEventListener('click',() => setLayer(view.layer-1));
+    id('plus').addEventListener('click',() => setLayer(view.layer+1));
+    id('reset').addEventListener('click',reset);
+    id('action').addEventListener('click',action);
+    const observer = new ResizeObserver(() => { lastLitDraw=0; paintSlice(); requestDraw(); });
+    observer.observe(scene); observer.observe(slice);
+    document.addEventListener('visibilitychange',() => { if (!document.hidden) requestDraw(); });
+    updateUI();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, {once:true});
+  else boot();
+})();
+</script></body></html>
